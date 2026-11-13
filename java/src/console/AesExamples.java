@@ -1,6 +1,6 @@
 package console;
 
-import aes.RijndaelConfig;
+import configs.RijndaelConfig;
 import common.CryptoContext;
 import models.EncryptMode;
 import models.PaddingMode;

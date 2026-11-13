@@ -1,7 +1,7 @@
 package common;
 
 import interfaces.SymmetricalAlgorithm;
-import models.Config;
+import configs.Config;
 import models.EncryptMode;
 import models.PaddingMode;
 

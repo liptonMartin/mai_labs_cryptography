@@ -1,6 +1,6 @@
-package aes;
+package configs;
 
-import models.Config;
+import aes.Rijndael;
 import models.Size;
 
 public final class RijndaelConfig implements Config {

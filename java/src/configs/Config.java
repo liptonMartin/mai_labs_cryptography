@@ -1,6 +1,5 @@
-package models;
+package configs;
 
-import aes.RijndaelConfig;
 import interfaces.SymmetricalAlgorithm;
 
 public sealed interface Config permits RijndaelConfig {
