@@ -1,83 +1,69 @@
 package diffiehellman;
 
+import java.math.BigInteger;
 import java.util.ArrayList;
 
 public class Math {
-    public record Factor(int base, int power) {
+    public record Factor(BigInteger base, BigInteger power) {
     }
 
-    public static int binaryPowModule(int a, int n, int mod) {
-        long result = 1;
-        long acc = a;
-
-        while (n != 0) {
-            if ((n & 1) == 1)
-                result = (result * acc) % mod;
-
-            acc = (acc * acc) % mod;
-            n >>= 1;
-        }
-
-        return (int)(result % mod);
-    }
-
-    public static int calcEulerFunction(int n) {
+    public static BigInteger calcEulerFunction(BigInteger n) {
         var factorized = factorize(n);
 
         var result = n;
         for (var factor : factorized) {
-            result /= factor.base;
-            result *= (factor.base - 1);
+            result = result.divide(factor.base);
+            result = result.multiply(factor.base.subtract(BigInteger.ONE)); // result *= (factor.base - 1)
         }
 
         return result;
     }
 
-    public static int gcd(int a, int b) {
-        while (a != 0 && b != 0) {
-            if (b > a) {
+    public static BigInteger gcd(BigInteger a, BigInteger b) {
+        while (a.compareTo(BigInteger.ZERO) != 0 && b.compareTo(BigInteger.ZERO) != 0) { // a != 0 && b != 0
+            if (b.compareTo(a) > 0) { // b > a
                 var tmp = a;
                 a = b;
                 b = tmp;
             }
 
-            a = a % b;
+            a = a.mod(b);
         }
 
-        return a + b;
+        return a.add(b);
     }
 
-    public static ArrayList<Factor> factorize(int number) {
+    public static ArrayList<Factor> factorize(BigInteger number) {
         var result = new ArrayList<Factor>();
-        var divisor = 2;
-        while (divisor <= number) {
-            var power = 0;
-            while (number % divisor == 0) {
-                ++power;
-                number /= divisor;
+        var divisor = BigInteger.TWO;
+        while (divisor.compareTo(number) < 1) { // divisor <= number
+            var power = BigInteger.ZERO;
+            while (number.mod(divisor).compareTo(BigInteger.ZERO) == 0) { // number % divisor == 0
+                power = power.add(BigInteger.ONE);
+                number = number.divide(divisor);
             }
 
-            if (power != 0)
+            if (power.compareTo(BigInteger.ZERO) != 0) // power != 0
                 result.add(new Factor(divisor, power));
 
-            ++divisor;
+            divisor = divisor.add(BigInteger.ONE);
         }
 
-        if (number != 1)
-            result.add(new Factor(number, 1));
+        if (number.compareTo(BigInteger.ONE) != 0) // number != 1
+            result.add(new Factor(number, BigInteger.ONE));
 
         return result;
     }
 
-    public static boolean isPrime(int number) {
-        if (number == 2)
+    public static boolean isPrime(BigInteger number) {
+        if (number.compareTo(BigInteger.TWO) == 0)
             return true;
 
-        if (number <= 1 || number % 2 == 0)
+        if (number.compareTo(BigInteger.ONE) <= 0 || number.mod(BigInteger.TWO).compareTo(BigInteger.ZERO) == 0) // number <= 1 || number % 2 == 0
             return false;
 
-        for (int i = 3; i * i <= number; i += 2) {
-            if (number % i == 0)
+        for (BigInteger i = new BigInteger("3"); i.multiply(i).compareTo(number) <= 0; i = i.add(BigInteger.TWO)) { // i * i <= number
+            if (number.mod(i).compareTo(BigInteger.ZERO) == 0) // number % i == 0
                 return false;
         }
 
