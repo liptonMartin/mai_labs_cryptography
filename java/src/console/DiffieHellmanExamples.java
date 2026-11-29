@@ -11,7 +11,7 @@ import java.util.Random;
 
 public class DiffieHellmanExamples {
     public static void Demo() throws IOException {
-        var bitLength = 64;
+        var bitLength = 1024;
         var random = new Random();
 
         var mod = BigInteger.probablePrime(bitLength, random);

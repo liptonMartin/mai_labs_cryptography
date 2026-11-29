@@ -14,11 +14,7 @@ public class PrimitiveRootOfUnityGenerator {
     public static List<BigInteger> generate(BigInteger mod, boolean isPrime) {
         checkMod(mod);
 
-        BigInteger eulerFunction;
-        if (isPrime)
-            eulerFunction = mod.subtract(BigInteger.ONE);
-        else
-            eulerFunction = Math.calcEulerFunction(mod);
+        var eulerFunction = isPrime ? mod.subtract(BigInteger.ONE) : Math.calcEulerFunction(mod);
 
         var firstPrimitiveRootOfUnity = calcFirstPrimitiveRootOfUnity(mod, eulerFunction, isPrime);
         if (firstPrimitiveRootOfUnity.compareTo(BigInteger.ZERO) == 0)
@@ -32,7 +28,7 @@ public class PrimitiveRootOfUnityGenerator {
     }
 
     public static BigInteger generateFirst(BigInteger mod, boolean isPrime) {
-        var eulerFunction = Math.calcEulerFunction(mod);
+        var eulerFunction = isPrime ? mod.subtract(BigInteger.ONE) : Math.calcEulerFunction(mod);
 
         return calcFirstPrimitiveRootOfUnity(mod, eulerFunction, isPrime);
     }

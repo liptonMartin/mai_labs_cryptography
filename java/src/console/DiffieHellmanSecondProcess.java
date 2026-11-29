@@ -15,7 +15,7 @@ public class DiffieHellmanSecondProcess {
         var pid = ProcessHandle.current().pid();
         System.err.println("Second process started, pid: " + pid);
 
-        var bitLength = 512;
+        var bitLength = 1024;
 
         var p = new BigInteger(args[0]);
         var g = new BigInteger(args[1]);
