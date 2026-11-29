@@ -32,7 +32,7 @@ public class DiffieHellmanExamples {
                 ).redirectError(ProcessBuilder.Redirect.INHERIT).start();
 
                 var writer = process.outputWriter(StandardCharsets.UTF_8);
-                var reader = process.inputReader(StandardCharsets.UTF_8);
+                var reader = process.inputReader(StandardCharsets.UTF_8)
         ) {
             System.err.println("First process started");
 
