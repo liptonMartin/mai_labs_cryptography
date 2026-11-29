@@ -1,13 +1,11 @@
 package console;
 
 import diffiehellman.DiffieHellman;
-import diffiehellman.Math;
 import diffiehellman.OsPipeClient;
 
 import java.io.*;
 import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
-import java.util.Random;
 
 public class DiffieHellmanSecondProcess {
     static void main(String[] args) throws IOException {
@@ -25,7 +23,7 @@ public class DiffieHellmanSecondProcess {
 
         var client = new OsPipeClient(reader, writer);
 
-        var key = DiffieHellman.getKey(client, p, g, bitLength);
+        var key = DiffieHellman.getKey(client, p, g, bitLength, x -> x.mod(p));
 
         System.err.println("Second process key: " + key);
     }

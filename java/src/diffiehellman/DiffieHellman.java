@@ -3,9 +3,10 @@ package diffiehellman;
 import java.io.IOException;
 import java.math.BigInteger;
 import java.util.Random;
+import java.util.function.UnaryOperator;
 
 public class DiffieHellman {
-    public static BigInteger getKey(Client client, BigInteger mod, BigInteger root, int numBits) throws IOException {
+    public static BigInteger getKey(Client client, BigInteger mod, BigInteger root, int numBits, UnaryOperator<BigInteger> f) throws IOException {
         var random = new Random();
         var number = new BigInteger(numBits, random);
 
@@ -15,8 +16,10 @@ public class DiffieHellman {
         client.send(message);
         message = client.receive();
 
-        var key = new BigInteger(message);
-        return key.modPow(number, mod);
+        var response = new BigInteger(message);
+        response = response.modPow(number, mod);
+
+        return f.apply(response);
     }
 
 }

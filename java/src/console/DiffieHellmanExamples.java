@@ -38,7 +38,7 @@ public class DiffieHellmanExamples {
 
             var client = new OsPipeClient(reader, writer);
 
-            var key = DiffieHellman.getKey(client, mod, root, bitLength);
+            var key = DiffieHellman.getKey(client, mod, root, bitLength, x -> x.mod(mod));
 
             System.err.println("First process key: " + key);
         }
