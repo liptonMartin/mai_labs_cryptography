@@ -11,13 +11,12 @@ import java.util.Random;
 
 public class DiffieHellmanExamples {
     public static void Demo() throws IOException {
-        var bitLength = 512;
+        var bitLength = 64;
         var random = new Random();
 
         var mod = BigInteger.probablePrime(bitLength, random);
 
-        var roots = PrimitiveRootOfUnityGenerator.generate(mod);
-        var root = roots.getFirst();
+        var root = PrimitiveRootOfUnityGenerator.generateFirst(mod);
 
         var stringMod = String.valueOf(mod);
         var stringRoot = String.valueOf(root);

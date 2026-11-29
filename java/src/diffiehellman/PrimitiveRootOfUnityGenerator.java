@@ -20,6 +20,13 @@ public class PrimitiveRootOfUnityGenerator {
         return generateAllPrimitiveRootsOfUnity(firstPrimitiveRootOfUnity, eulerFunction, mod);
     }
 
+    public static BigInteger generateFirst(BigInteger mod) {
+        var eulerFunction = Math.calcEulerFunction(mod);
+        var factorizedEulerFunction = Math.factorize(eulerFunction);
+
+        return calcFirstPrimitiveRootOfUnity(mod, eulerFunction, factorizedEulerFunction);
+    }
+
     private static BigInteger calcFirstPrimitiveRootOfUnity(BigInteger mod, BigInteger eulerFunction, ArrayList<Math.Factor> factorizedEulerFunction) {
         for (BigInteger g = BigInteger.ONE; g.compareTo(mod) < 0; g = g.add(BigInteger.ONE)) {
             if (Math.gcd(g, mod).compareTo(BigInteger.ONE) != 0) // gcd != 1
