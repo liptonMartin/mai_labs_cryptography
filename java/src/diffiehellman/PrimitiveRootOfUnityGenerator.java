@@ -42,7 +42,6 @@ public class PrimitiveRootOfUnityGenerator {
     }
 
     private static List<BigInteger> generateAllPrimitiveRootsOfUnity(BigInteger root, BigInteger eulerFunction, BigInteger mod) {
-        var resultLength = Math.calcEulerFunction(eulerFunction);
         var result = new ArrayList<BigInteger>();
 
         result.add(root);

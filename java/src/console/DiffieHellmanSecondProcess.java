@@ -1,9 +1,11 @@
 package console;
 
+import diffiehellman.DiffieHellman;
 import diffiehellman.Math;
 import diffiehellman.OsPipeClient;
 
 import java.io.*;
+import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
 import java.util.Random;
 
@@ -13,25 +15,17 @@ public class DiffieHellmanSecondProcess {
         var pid = ProcessHandle.current().pid();
         System.err.println("Second process started, pid: " + pid);
 
-        var p = Integer.parseInt(args[0]);
-        var g = Integer.parseInt(args[1]);
+        var bitLength = 512;
+
+        var p = new BigInteger(args[0]);
+        var g = new BigInteger(args[1]);
 
         var reader = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
         var writer = new BufferedWriter(new OutputStreamWriter(System.out, StandardCharsets.UTF_8));
 
         var client = new OsPipeClient(reader, writer);
 
-        var random = new Random();
-        int number = random.nextInt(1_000_000, 2_000_000);
-
-        var powNumber = Math.binaryPowModule(g, number, p);
-        var message = String.valueOf(powNumber);
-
-        client.send(message);
-        message = client.receive();
-
-        var key = Integer.parseInt(message);
-        key = Math.binaryPowModule(key, number, p);
+        var key = DiffieHellman.getKey(client, p, g, bitLength);
 
         System.err.println("Second process key: " + key);
     }

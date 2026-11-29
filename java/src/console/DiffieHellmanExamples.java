@@ -1,20 +1,25 @@
 package console;
 
-import diffiehellman.Math;
+import diffiehellman.DiffieHellman;
 import diffiehellman.OsPipeClient;
 import diffiehellman.PrimitiveRootOfUnityGenerator;
 
 import java.io.IOException;
+import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
 import java.util.Random;
 
 public class DiffieHellmanExamples {
     public static void Demo() throws IOException {
-        var p = 1_000_003;
-        var roots = PrimitiveRootOfUnityGenerator.generate(p);
-        var root = roots[0];
+        var bitLength = 512;
+        var random = new Random();
 
-        var stringMod = String.valueOf(p);
+        var mod = BigInteger.probablePrime(bitLength, random);
+
+        var roots = PrimitiveRootOfUnityGenerator.generate(mod);
+        var root = roots.getFirst();
+
+        var stringMod = String.valueOf(mod);
         var stringRoot = String.valueOf(root);
 
         try (
@@ -34,17 +39,7 @@ public class DiffieHellmanExamples {
 
             var client = new OsPipeClient(reader, writer);
 
-            var random = new Random();
-            int number = random.nextInt(1_000_000, 2_000_000);
-
-            var powNumber = Math.binaryPowModule(root, number, p);
-            var message = String.valueOf(powNumber);
-
-            client.send(message);
-            message = client.receive();
-
-            var key = Integer.parseInt(message);
-            key = Math.binaryPowModule(key, number, p);
+            var key = DiffieHellman.getKey(client, mod, root, bitLength);
 
             System.err.println("First process key: " + key);
         }

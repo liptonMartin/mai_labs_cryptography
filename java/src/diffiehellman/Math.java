@@ -20,6 +20,9 @@ public class Math {
     }
 
     public static BigInteger gcd(BigInteger a, BigInteger b) {
+        a = a.abs();
+        b = b.abs();
+
         while (a.compareTo(BigInteger.ZERO) != 0 && b.compareTo(BigInteger.ZERO) != 0) { // a != 0 && b != 0
             if (b.compareTo(a) > 0) { // b > a
                 var tmp = a;
@@ -34,9 +37,12 @@ public class Math {
     }
 
     public static ArrayList<Factor> factorize(BigInteger number) {
+        if (number.signum() <= 0)
+            throw new IllegalArgumentException("Number to factorize must be positive");
+
         var result = new ArrayList<Factor>();
         var divisor = BigInteger.TWO;
-        while (divisor.compareTo(number) < 1) { // divisor <= number
+        while (divisor.multiply(divisor).compareTo(number) <= 0) {
             var power = BigInteger.ZERO;
             while (number.mod(divisor).compareTo(BigInteger.ZERO) == 0) { // number % divisor == 0
                 power = power.add(BigInteger.ONE);
@@ -49,7 +55,7 @@ public class Math {
             divisor = divisor.add(BigInteger.ONE);
         }
 
-        if (number.compareTo(BigInteger.ONE) != 0) // number != 1
+        if (number.compareTo(BigInteger.ONE) > 0)
             result.add(new Factor(number, BigInteger.ONE));
 
         return result;
