@@ -8,12 +8,19 @@ import java.util.Objects;
 
 public class PrimitiveRootOfUnityGenerator {
     public static List<BigInteger> generate(BigInteger mod) {
+        return generate(mod, false);
+    }
+
+    public static List<BigInteger> generate(BigInteger mod, boolean isPrime) {
         checkMod(mod);
 
-        var eulerFunction = Math.calcEulerFunction(mod);
-        var factorizedEulerFunction = Math.factorize(eulerFunction);
+        BigInteger eulerFunction;
+        if (isPrime)
+            eulerFunction = mod.subtract(BigInteger.ONE);
+        else
+            eulerFunction = Math.calcEulerFunction(mod);
 
-        var firstPrimitiveRootOfUnity = calcFirstPrimitiveRootOfUnity(mod, eulerFunction, factorizedEulerFunction);
+        var firstPrimitiveRootOfUnity = calcFirstPrimitiveRootOfUnity(mod, eulerFunction, isPrime);
         if (firstPrimitiveRootOfUnity.compareTo(BigInteger.ZERO) == 0)
             throw new RuntimeException("Internal error: the first primitive root of unity not found!");
 
@@ -21,13 +28,23 @@ public class PrimitiveRootOfUnityGenerator {
     }
 
     public static BigInteger generateFirst(BigInteger mod) {
-        var eulerFunction = Math.calcEulerFunction(mod);
-        var factorizedEulerFunction = Math.factorize(eulerFunction);
-
-        return calcFirstPrimitiveRootOfUnity(mod, eulerFunction, factorizedEulerFunction);
+        return generateFirst(mod, false);
     }
 
-    private static BigInteger calcFirstPrimitiveRootOfUnity(BigInteger mod, BigInteger eulerFunction, ArrayList<Math.Factor> factorizedEulerFunction) {
+    public static BigInteger generateFirst(BigInteger mod, boolean isPrime) {
+        var eulerFunction = Math.calcEulerFunction(mod);
+
+        return calcFirstPrimitiveRootOfUnity(mod, eulerFunction, isPrime);
+    }
+
+    private static BigInteger calcFirstPrimitiveRootOfUnity(BigInteger mod, BigInteger eulerFunction, boolean isPrime) {
+        List<Math.Factor> factorizedEulerFunction;
+        if (isPrime) {
+            factorizedEulerFunction = new ArrayList<>();
+            factorizedEulerFunction.add(new Math.Factor(eulerFunction, BigInteger.ONE));
+        } else
+            factorizedEulerFunction = Math.factorize(eulerFunction);
+
         for (BigInteger g = BigInteger.ONE; g.compareTo(mod) < 0; g = g.add(BigInteger.ONE)) {
             if (Math.gcd(g, mod).compareTo(BigInteger.ONE) != 0) // gcd != 1
                 continue;

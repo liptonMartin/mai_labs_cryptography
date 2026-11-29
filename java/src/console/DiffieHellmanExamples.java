@@ -16,7 +16,7 @@ public class DiffieHellmanExamples {
 
         var mod = BigInteger.probablePrime(bitLength, random);
 
-        var root = PrimitiveRootOfUnityGenerator.generateFirst(mod);
+        var root = PrimitiveRootOfUnityGenerator.generateFirst(mod, true);
 
         var stringMod = String.valueOf(mod);
         var stringRoot = String.valueOf(root);
