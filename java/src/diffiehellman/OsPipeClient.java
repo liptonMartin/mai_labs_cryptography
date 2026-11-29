@@ -1,26 +1,25 @@
-﻿package diffiehellman;
+package diffiehellman;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
+import java.io.*;
 
 public class OsPipeClient implements Client {
-    private final InputStream input;
-    private final OutputStream output;
+    private final BufferedReader input;
+    private final BufferedWriter output;
 
-    public OsPipeClient(InputStream input, OutputStream output) {
+    public OsPipeClient(BufferedReader input, BufferedWriter output) {
         this.input = input;
         this.output = output;
     }
 
     @Override
-    public void send(byte[] message) throws IOException {
+    public void send(String message) throws IOException {
         output.write(message);
+        output.newLine();
         output.flush();
     }
 
     @Override
-    public byte[] receive() throws IOException {
-        return input.readAllBytes();
+    public String receive() throws IOException {
+        return input.readLine();
     }
 }

@@ -28,7 +28,11 @@ public class ConsoleApp {
         lab1Actions.put("1", new LabActionEntry("AES Encrypt/Decrypt", AesExamples::aesMessage));
         lab1Actions.put("2", new LabActionEntry("AES Encrypt/Decrypt file", AesExamples::aesFiles));
 
+        Map<String, LabActionEntry> lab2Actions = new LinkedHashMap<>();
+        lab2Actions.put("3", new LabActionEntry("Demo diffie-hellman", DiffieHellmanExamples::Demo));
+
         labs.put("1", new LabEntry("Lab 3. AES", lab1Actions));
+        labs.put("2", new LabEntry("Lab 4. Diffie Hellman", lab2Actions));
 
         return labs;
     }

@@ -1,9 +1,9 @@
-﻿package diffiehellman;
+package diffiehellman;
 
 import java.io.IOException;
 
 public interface Client {
-    void send(byte[] message) throws IOException;
+    void send(String message) throws IOException;
 
-    byte[] receive() throws IOException;
+    String receive() throws IOException;
 }
