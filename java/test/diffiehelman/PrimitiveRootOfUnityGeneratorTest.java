@@ -1,6 +1,6 @@
-package diffihelman;
+package diffiehelman;
 
-import diffihellman.PrimitiveRootOfUnityGenerator;
+import diffiehellman.PrimitiveRootOfUnityGenerator;
 import org.junit.Test;
 
 import java.util.Arrays;

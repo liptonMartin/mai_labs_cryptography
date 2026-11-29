@@ -1,4 +1,4 @@
-package diffihellman;
+package diffiehellman;
 
 
 import java.util.ArrayList;

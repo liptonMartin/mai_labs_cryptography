@@ -1,6 +1,6 @@
-package diffihelman;
+package diffiehelman;
 
-import diffihellman.Math;
+import diffiehellman.Math;
 import org.junit.Test;
 
 import java.util.ArrayList;
